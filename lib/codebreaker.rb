@@ -6,4 +6,16 @@ class Codebreaker
     @guess_number = 0
     @guess_history = []
   end
+
+  # Method to obtain a player guess
+  def obtain_guess
+    player_guess = ""
+
+    while player_guess.length != 4
+      print "Please enter a 4 character string as your guess: "
+      player_guess = gets.chomp
+    end
+
+    puts player_guess
+  end
 end
