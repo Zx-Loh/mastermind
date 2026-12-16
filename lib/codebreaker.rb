@@ -20,6 +20,9 @@ class Codebreaker
 
     @guess_history << player_guess
     @guess_number += 1
+
+    # Return player_guess
+    player_guess
   end
 
   # Method to check whether a given player guess is valid
