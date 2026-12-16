@@ -13,12 +13,25 @@ class Codebreaker
   def obtain_guess
     player_guess = ""
 
-    while player_guess.length != 4
+    until valid_guess?(player_guess)
       print "Please enter a 4 character string as your guess: "
       player_guess = gets.chomp
     end
 
+    @guess_history << player_guess
     @guess_number += 1
-    puts player_guess
+  end
+
+  # Method to check whether a given player guess is valid
+  def valid_guess?(guess)
+    colors = "RGBYOP"
+
+    return false if guess.length != 4
+
+    guess.split("").each do |char|
+      return false unless colors.include? char
+    end
+
+    true
   end
 end
