@@ -9,5 +9,5 @@ game = Game.new(codemaker, codebreaker)
 
 # Main game loop
 until game.game_over?
-  codebreaker.obtain_guess
+  game.play_round
 end
