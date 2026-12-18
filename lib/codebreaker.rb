@@ -29,10 +29,16 @@ class Codebreaker
   def valid_guess?(guess)
     colors = "RGBYOP"
 
-    return false if guess.length != 4
+    if guess.length != 4
+      puts "Guess must be 4 characters long"
+      return false
+    end
 
     guess.split("").each do |char|
-      return false unless colors.include? char
+      unless colors.include? char
+        puts "Guess does not contain valid color string"
+        return false
+      end
     end
 
     true
