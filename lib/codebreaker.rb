@@ -13,9 +13,10 @@ class Codebreaker
   def obtain_guess
     player_guess = ""
 
-    until valid_guess?(player_guess)
+    loop do
       print "Please enter a 4 character string as your guess: "
       player_guess = gets.chomp
+      break if valid_guess?(player_guess)
     end
 
     @guess_history << player_guess
