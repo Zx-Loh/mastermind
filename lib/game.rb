@@ -8,9 +8,9 @@ class Game
 
   # Method to check if game is over
   def game_over?
-    if @codebreaker.guess_number == 12
-      true
-    end
+    return unless @codebreaker.guess_number == 12
+
+    true
   end
 
   # Method to play one round
@@ -24,6 +24,28 @@ class Game
 
   # Method to compare player guess against secret code
   def evaluate_guess(player_guess, secret_code)
-    true if player_guess.split("") == secret_code
+    # Check if player guessed secret code correctly,
+    # Otherwise, provide feedback depending on how many were either:
+    # Correct but in the wrong position,
+    # Correct and in the correct position
+    if player_guess.split("") == secret_code
+      true
+    else
+      provide_guess_feedback(player_guess, secret_code)
+    end
+  end
+
+  # Method that takes in a guess and returns feedback on the guess
+  def provide_guess_feedback(player_guess, secret_code)
+    correct_pos = correct_position(player_guess, secret_code)
+    wrong_pos = incorrect_position(player_guess, secret_code)
+  end
+
+  # Method that takes in guess and code and returns how many colors are in the code but in the wrong position
+  def incorrect_position(player_guess, secret_code)
+  end
+
+  # Method that takes in guess and code and returns how many colors are in the code and in the correct position
+  def correct_position(player_guess, secret_code)
   end
 end
