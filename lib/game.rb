@@ -37,15 +37,46 @@ class Game
 
   # Method that takes in a guess and returns feedback on the guess
   def provide_guess_feedback(player_guess, secret_code)
-    correct_pos = correct_position(player_guess, secret_code)
-    wrong_pos = incorrect_position(player_guess, secret_code)
-  end
+    guess = player_guess.split("")
+    correct_pos = correct_position(guess, secret_code)
+    wrong_pos = incorrect_position(guess, secret_code)
 
-  # Method that takes in guess and code and returns how many colors are in the code but in the wrong position
-  def incorrect_position(player_guess, secret_code)
+    # Return feedback on the guess
+    puts "#{wrong_pos} correct colors but incorrect position"
+    puts "#{correct_pos} correct colors and in the correct position"
   end
 
   # Method that takes in guess and code and returns how many colors are in the code and in the correct position
-  def correct_position(player_guess, secret_code)
+  def correct_position(guess, secret_code)
+    correct_pos = 0
+    guess.each_with_index do |color, index|
+      correct_pos += 1 if color == secret_code[index]
+    end
+
+    correct_pos
+  end
+
+  # Method that takes in guess and code and returns how many colors are in the code but in the wrong position
+  def incorrect_position(guess, secret_code)
+    incorrect_pos = 0
+    guess_freq = guess.each_with_object(Hash.new(0)) do |col, dict|
+      dict[col] += 1
+    end
+    code_freq = secret_code.each_with_object(Hash.new(0)) do |col, dict|
+      dict[col] += 1
+    end
+
+    guess_freq.each do |char, count|
+      # Check if secret code includes character
+      # If so, return the lower value
+      next unless code_freq.include?(char)
+
+      g = count
+      c = code_freq[char]
+      min_value = [g, c].min
+      incorrect_pos += min_value
+    end
+
+    incorrect_pos
   end
 end
