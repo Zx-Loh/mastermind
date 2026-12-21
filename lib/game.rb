@@ -19,6 +19,7 @@ class Game
     guess = @codebreaker.obtain_guess
 
     # Evaluate player guess against secret code
+    # Pass a copy of the secret code instead of passing by reference to avoid mutating the original array
     puts "You win!" if evaluate_guess(guess, @codemaker.code)
   end
 
@@ -82,7 +83,7 @@ class Game
 
       g = count
       c = code_freq[char]
-      incorrect_pos = [g, c].min
+      incorrect_pos += [g, c].min
     end
 
     [incorrect_pos, max_incorrect].min
