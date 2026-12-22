@@ -38,7 +38,7 @@ class Codemaker
     end
 
     code.each do |char|
-      unless colors.include? char
+      unless @colors.include? char
         puts "Code does not contain valid color string"
         return false
       end
