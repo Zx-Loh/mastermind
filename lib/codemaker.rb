@@ -6,6 +6,7 @@ class Codemaker
   def initialize(human)
     # Generates a random code and stores it on init
     @code = []
+    @colors = ["R", "G", "B", "Y", "O", "P"]
 
     # Create secret code
     generate_code(human)
@@ -17,21 +18,49 @@ class Codemaker
   def generate_code(human)
     # If human, get code from manual input
     if human == true
-      print "Please enter the secret code: "
-      @code = gets.chomp.split("")
-
+      human_code
     # Otherwise, randomly generate code
     else
-      @colors = ["R", "G", "B", "Y", "O", "P"]
-      4.times do
-        random_color = @colors.sample
-        @code << random_color
-      end
+      random_code
     end
   end
 
   # Pass a copy of the code array when called to avoid mutating the original array
   def code
     @code.dup
+  end
+
+  # Method to check if the secret code input is valid
+  def valid_code?(code)
+    if code.length != 4
+      puts "Code must be 4 characters long"
+      return false
+    end
+
+    code.each do |char|
+      unless colors.include? char
+        puts "Code does not contain valid color string"
+        return false
+      end
+    end
+
+    true
+  end
+
+  # Get human input code and ensure its a valid input
+  def human_code
+    loop do
+      print "Please enter a secret code: "
+      @code = gets.chomp.split("")
+      break if valid_code?(@code)
+    end
+  end
+
+  # Generate random secret code automatically
+  def random_code
+    4.times do
+      random_color = @colors.sample
+      @code << random_color
+    end
   end
 end
