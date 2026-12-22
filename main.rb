@@ -6,11 +6,11 @@ require_relative "lib/game"
 puts "Welcome to Mastermind!"
 puts "Please select if you want to be the codemaker or codebreaker."
 print "To play as the guessser, type g. To play as the codemaker, type c: "
-human = true if gets.chomp.downcase == "g"
+human = gets.chomp.downcase == "g"
 
 # Initialize objects
-codemaker = Codemaker.new(human)
-codebreaker = Codebreaker.new(!human)
+codemaker = Codemaker.new(!human)
+codebreaker = Codebreaker.new(human)
 game = Game.new(codemaker, codebreaker)
 
 # Main game loop
