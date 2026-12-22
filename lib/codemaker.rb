@@ -12,8 +12,6 @@ class Codemaker
       random_color = @colors.sample
       @code << random_color
     end
-
-    puts @code
   end
 
   # Pass a copy of the code array when called to avoid mutating the original array
