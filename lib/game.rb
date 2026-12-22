@@ -11,9 +11,16 @@ class Game
 
   # Method to check if game is over
   def game_over?
-    return unless @codebreaker.guess_number == 12 || @game_over == true
+    if @codebreaker.guess_number == 12
+      # Display secret code if player does not get the answer
+      puts "You ran out of guesses!"
+      puts "The code was #{@codemaker.code}"
+      return true
+    elsif @game_over == true
+      return true
+    end
 
-    true
+    false
   end
 
   # Method to play one round
