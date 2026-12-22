@@ -4,26 +4,26 @@ class Codebreaker
   attr_accessor :guess_number
 
   # Initialize with an array to store list of guesses made
-  def initialize
+  def initialize(human)
     @guess_number = 0
     @guess_history = []
+    @human = human
+    @colors = ["R", "G", "B", "Y", "O", "P"]
   end
 
   # Method to obtain a player guess
   def obtain_guess
-    player_guess = ""
+    guess = if @human
+              human_guess
+            else
+              computer_guess
+            end
 
-    loop do
-      print "Please enter a 4 character string as your guess: "
-      player_guess = gets.chomp
-      break if valid_guess?(player_guess)
-    end
-
-    @guess_history << player_guess
+    @guess_history << guess
     @guess_number += 1
 
-    # Return player_guess
-    player_guess
+    # Return guess
+    guess
   end
 
   # Method to check whether a given player guess is valid
@@ -43,5 +43,36 @@ class Codebreaker
     end
 
     true
+  end
+
+  # Gets human guess and checks if it is valid
+  def human_guess
+    guess = ""
+
+    loop do
+      print "Please enter a 4 character string as your guess: "
+      guess = gets.chomp
+      break if valid_guess?(guess)
+    end
+
+    # Return guess
+    guess
+  end
+
+  # Returns computer guess
+  def computer_guess
+    # For now, returns a random combination of colors without checking previous guesses
+    guess = ""
+
+    4.times do
+      random_color = @colors.sample
+      guess << random_color
+    end
+
+    # Print out guess
+    puts "Computer guessed #{guess}"
+
+    # Return guess
+    guess
   end
 end
