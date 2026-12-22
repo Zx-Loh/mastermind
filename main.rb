@@ -8,6 +8,4 @@ codebreaker = Codebreaker.new
 game = Game.new(codemaker, codebreaker)
 
 # Main game loop
-until game.game_over?
-  game.play_round
-end
+game.play_round until game.game_over?
