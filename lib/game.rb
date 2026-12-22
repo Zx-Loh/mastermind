@@ -1,3 +1,5 @@
+require "colorize"
+
 # Game class that stores important information about the game state
 class Game
   # Initializes the class
@@ -44,8 +46,8 @@ class Game
     wrong_pos = incorrect_position(guess, secret_code, correct_pos)
 
     # Return feedback on the guess
-    puts "#{wrong_pos} correct colors but incorrect position"
-    puts "#{correct_pos} correct colors and in the correct position"
+    puts "#{wrong_pos} correct colors but incorrect position".colorize(:yellow)
+    puts "#{correct_pos} correct colors and in the correct position".colorize(:green)
   end
 
   # Method that takes in guess and code and returns how many colors are in the code and in the correct position
