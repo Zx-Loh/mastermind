@@ -4,11 +4,12 @@ class Game
   def initialize(codemaker, codebreaker)
     @codemaker = codemaker
     @codebreaker = codebreaker
+    @game_over = false
   end
 
   # Method to check if game is over
   def game_over?
-    return unless @codebreaker.guess_number == 12
+    return unless @codebreaker.guess_number == 12 || @game_over == true
 
     true
   end
@@ -30,7 +31,7 @@ class Game
     # Correct but in the wrong position,
     # Correct and in the correct position
     if player_guess.split("") == secret_code
-      true
+      @game_over = true
     else
       provide_guess_feedback(player_guess, secret_code)
     end
